@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "food-as-medicine-mvp"
+version = "0.1.0"
+description = "CSV-driven Food as Medicine MVP for condition classification, scoring, and dietary recommendations."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "joblib>=1.3",
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "scikit-learn>=1.3",
+  "streamlit>=1.35",
+  "catboost>=1.2",
+  "xgboost>=2.0",
+  "lightgbm>=4.0",
+  "shap>=0.44",
+  "plotly>=5.18",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+fam-train = "food_as_medicine.models.train:main"
+fam-predict = "food_as_medicine.models.predict:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
